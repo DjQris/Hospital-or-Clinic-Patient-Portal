@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Portal</title>
+    <link rel="stylesheet" href="./style.css" />
+    <!-- <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /> -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <!-- Sidebar Header -->
+        <div class="sidebar-header">
+          <div class="logo">Qristal-Care Portal</div>
+        </div>
+
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar-nav">
+          <div class="nav-section">
+            <div class="nav-label">Main Menu</div>
+            <a href="#dashboard" class="nav-item active">
+              <span class="nav-icon">
+                <span class="material-icons">dashboard</span>
+              </span>
+              <span>Dashboard</span>
+            </a>
+            <a href="#appointments" class="nav-item">
+              <span class="nav-icon">
+                <span class="material-icons">event</span>
+              </span>
+              <span>Appointments</span>
+            </a>
+            <a href="#prescriptions" class="nav-item">
+              <span class="nav-icon">
+                <span class="material-icons">medication</span>
+              </span>
+              <span>Prescriptions</span>
+            </a>
+            <a href="#medical-history" class="nav-item">
+              <span class="nav-icon">
+                <span class="material-icons">history</span>
+              </span>
+              <span>Medical History</span>
+            </a>
+          </div>
+
+          <div class="nav-section">
+            <div class="nav-label">Services</div>
+            <a href="#lab-results" class="nav-item">
+              <span class="nav-icon">
+                <span class="material-icons">science</span>
+              </span>
+              <span>Lab Results</span>
+            </a>
+            <a href="#messages" class="nav-item">
+              <span class="nav-icon">
+                <span class="material-icons">chat</span>
+              </span>
+              <span>Messages</span>
+            </a>
+            <a href="#billing" class="nav-item">
+              <span class="nav-icon">
+                <span class="material-icons">payment</span>
+              </span>
+              <span>Billing & Insurance</span>
+            </a>
+          </div>
+
+          <div class="nav-section">
+            <div class="nav-label">Account</div>
+            <a href="#profile" class="nav-item">
+              <span class="nav-icon">
+                <span class="material-icons">person</span>
+              </span>
+              <span>Profile Settings</span>
+            </a>
+            <a href="#help" class="nav-item">
+              <span class="nav-icon">
+                <span class="material-icons">help</span>
+              </span>
+              <span>Help & Support</span>
+            </a>
+          </div>
+        </nav>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <button class="quick-action-btn">Book Appointment</button>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+          <div class="user-profile">
+            <div class="user-avatar">CN</div>
+            <div class="user-details">
+              <div class="user-name">Christian Nwabueze</div>
+              <div class="user-email">Qristaldev@gmail.com</div>
+            </div>
+          </div>
+          <button class="logout-btn">Logout</button>
+        </div>
+      </aside>
+
+      <!-- Main Content Wrapper -->
+      <div class="main-wrapper">
+        <!-- Header -->
+        <header class="header">
+          <div class="header-content">
+            <div class="breadcrumb">Home / Dashboard</div>
+            <div class="header-actions">
+              <button class="icon-btn" title="Notifications">
+                <span class="material-icons">notifications</span>
+              </button>
+              <button class="icon-btn" title="Settings">
+                <span class="material-icons">settings</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+          <!-- Page Header -->
+          <div class="page-header">
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-description">
+              Welcome back! Here's an overview of your medical information.
+            </p>
+          </div>
+
+          <!-- Appointments Section -->
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">Upcoming Appointments</h2>
+            </div>
+
+            <div class="card">
+              <div class="appointment-card">
+                <div class="appointment-date">
+                  <div class="appointment-day">24</div>
+                  <div class="appointment-month">Oct</div>
+                </div>
+                <div class="appointment-details">
+                  <h3 class="card-title">General Checkup</h3>
+                  <div class="appointment-info">
+                    <div class="info-row">
+                      <span class="info-label">Doctor:</span>
+                      <span>Dr. Sarah Johnson</span>
+                    </div>
+                    <div class="info-row">
+                      <span class="info-label">Time:</span>
+                      <span>10:30 AM</span>
+                    </div>
+                    <div class="info-row">
+                      <span class="info-label">Location:</span>
+                      <span>Main Clinic, Room 302</span>
+                    </div>
+                    <div class="info-row">
+                      <span class="info-label">Type:</span>
+                      <span>In-Person Visit</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="appointment-badge">
+                  <span class="badge badge-success">Confirmed</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="appointment-card">
+                <div class="appointment-date">
+                  <div class="appointment-day">28</div>
+                  <div class="appointment-month">Oct</div>
+                </div>
+                <div class="appointment-details">
+                  <h3 class="card-title">Follow-up Consultation</h3>
+                  <div class="appointment-info">
+                    <div class="info-row">
+                      <span class="info-label">Doctor:</span>
+                      <span>Dr. Michael Chen</span>
+                    </div>
+                    <div class="info-row">
+                      <span class="info-label">Time:</span>
+                      <span>2:00 PM</span>
+                    </div>
+                    <div class="info-row">
+                      <span class="info-label">Location:</span>
+                      <span>Cardiology Department</span>
+                    </div>
+                    <div class="info-row">
+                      <span class="info-label">Type:</span>
+                      <span>In-Person Visit</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="appointment-badge">
+                  <span class="badge badge-success">Confirmed</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="appointment-card">
+                <div class="appointment-date">
+                  <div class="appointment-day">05</div>
+                  <div class="appointment-month">Nov</div>
+                </div>
+                <div class="appointment-details">
+                  <h3 class="card-title">Blood Test</h3>
+                  <div class="appointment-info">
+                    <div class="info-row">
+                      <span class="info-label">Doctor:</span>
+                      <span>Laboratory Services</span>
+                    </div>
+                    <div class="info-row">
+                      <span class="info-label">Time:</span>
+                      <span>8:00 AM</span>
+                    </div>
+                    <div class="info-row">
+                      <span class="info-label">Location:</span>
+                      <span>Lab Building, 1st Floor</span>
+                    </div>
+                    <div class="info-row">
+                      <span class="info-label">Type:</span>
+                      <span>Lab Work</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="appointment-badge">
+                  <span class="badge badge-warning">Pending</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Prescriptions Section -->
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">Active Prescriptions</h2>
+            </div>
+
+            <div class="prescription-grid">
+              <div class="card prescription-card">
+                <div class="card-header">
+                  <div>
+                    <div class="prescription-name">Lisinopril</div>
+                    <div class="prescription-dosage">10mg - Once daily</div>
+                  </div>
+                  <span class="badge badge-success">Active</span>
+                </div>
+                <div class="card-body">
+                  <div class="prescription-details">
+                    <div class="detail-item">
+                      <span class="detail-label">Prescribed by</span>
+                      <span class="detail-value">Dr. Sarah Johnson</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Start Date</span>
+                      <span class="detail-value">Jan 15, 2025</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Refills Remaining</span>
+                      <span class="detail-value">3 of 5</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Instructions</span>
+                      <span class="detail-value"
+                        >Take with food in the morning</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card prescription-card">
+                <div class="card-header">
+                  <div>
+                    <div class="prescription-name">Metformin</div>
+                    <div class="prescription-dosage">500mg - Twice daily</div>
+                  </div>
+                  <span class="badge badge-success">Active</span>
+                </div>
+                <div class="card-body">
+                  <div class="prescription-details">
+                    <div class="detail-item">
+                      <span class="detail-label">Prescribed by</span>
+                      <span class="detail-value">Dr. Michael Chen</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Start Date</span>
+                      <span class="detail-value">Mar 10, 2025</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Refills Remaining</span>
+                      <span class="detail-value">2 of 6</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Instructions</span>
+                      <span class="detail-value"
+                        >Take with meals, morning and evening</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card prescription-card">
+                <div class="card-header">
+                  <div>
+                    <div class="prescription-name">Atorvastatin</div>
+                    <div class="prescription-dosage">20mg - Once daily</div>
+                  </div>
+                  <span class="badge badge-success">Active</span>
+                </div>
+                <div class="card-body">
+                  <div class="prescription-details">
+                    <div class="detail-item">
+                      <span class="detail-label">Prescribed by</span>
+                      <span class="detail-value">Dr. Michael Chen</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Start Date</span>
+                      <span class="detail-value">Feb 20, 2025</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Refills Remaining</span>
+                      <span class="detail-value">4 of 5</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Instructions</span>
+                      <span class="detail-value">Take at bedtime</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Medical History Section -->
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">Medical History</h2>
+            </div>
+
+            <div class="history-timeline">
+              <div class="history-item">
+                <div class="history-date">August 15, 2025</div>
+                <div class="history-content">
+                  <h3>Annual Physical Examination</h3>
+                  <p class="history-description">
+                    Routine annual checkup completed. All vital signs within
+                    normal ranges. Blood pressure: 118/76. Weight: 165 lbs. No
+                    significant concerns noted.
+                  </p>
+                  <p class="history-doctor">
+                    Dr. Sarah Johnson - General Practice
+                  </p>
+                </div>
+              </div>
+
+              <div class="history-item">
+                <div class="history-date">June 22, 2025</div>
+                <div class="history-content">
+                  <h3>Cardiology Consultation</h3>
+                  <p class="history-description">
+                    Follow-up consultation for monitoring cholesterol levels.
+                    Lipid panel results show improvement with current
+                    medication. Continue current treatment plan.
+                  </p>
+                  <p class="history-doctor">Dr. Michael Chen - Cardiology</p>
+                </div>
+              </div>
+
+              <div class="history-item">
+                <div class="history-date">April 10, 2025</div>
+                <div class="history-content">
+                  <h3>Type 2 Diabetes Diagnosis</h3>
+                  <p class="history-description">
+                    Initial diagnosis of Type 2 Diabetes based on HbA1c test
+                    results of 7.2%. Started on Metformin 500mg twice daily.
+                    Referred to nutritionist for dietary counseling.
+                  </p>
+                  <p class="history-doctor">
+                    Dr. Sarah Johnson - General Practice
+                  </p>
+                </div>
+              </div>
+
+              <div class="history-item">
+                <div class="history-date">February 18, 2025</div>
+                <div class="history-content">
+                  <h3>Hypertension Management</h3>
+                  <p class="history-description">
+                    Blood pressure readings consistently elevated over past
+                    three visits. Diagnosed with Stage 1 Hypertension. Started
+                    on Lisinopril 10mg daily. Advised lifestyle modifications.
+                  </p>
+                  <p class="history-doctor">
+                    Dr. Sarah Johnson - General Practice
+                  </p>
+                </div>
+              </div>
+
+              <div class="history-item">
+                <div class="history-date">January 12, 2025</div>
+                <div class="history-content">
+                  <h3>Comprehensive Metabolic Panel</h3>
+                  <p class="history-description">
+                    Complete blood work including lipid panel, glucose, and
+                    kidney function tests. Elevated LDL cholesterol noted at 160
+                    mg/dL. Started on Atorvastatin 20mg.
+                  </p>
+                  <p class="history-doctor">
+                    Laboratory Services - Ordered by Dr. Michael Chen
+                  </p>
+                </div>
+              </div>
+
+              <div class="history-item">
+                <div class="history-date">November 5, 2024</div>
+                <div class="history-content">
+                  <h3>Initial Cardiology Screening</h3>
+                  <p class="history-description">
+                    First cardiology appointment for family history of heart
+                    disease. EKG results normal. Recommended regular monitoring
+                    and preventive care approach.
+                  </p>
+                  <p class="history-doctor">Dr. Michael Chen - Cardiology</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+          <p class="footer-text">
+            &copy; 2025 Qristal-Care Portal. All rights reserved.
+          </p>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

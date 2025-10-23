@@ -1,0 +1,811 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter Tight", sans-serif;
+}
+
+/* GLOBAL VARIABLES */
+:root {
+  /* Colors - shadcn UI inspired palette */
+  --color-background: hsl(0, 0%, 100%);
+  --color-foreground: hsl(222.2, 84%, 4.9%);
+  --color-card: hsl(0, 0%, 100%);
+  --color-card-foreground: hsl(222.2, 84%, 4.9%);
+  --color-primary: hsl(222, 89%, 26%);
+  --color-primary-foreground: hsl(210, 40%, 98%);
+  --color-secondary: hsl(210, 40%, 96.1%);
+  --color-secondary-foreground: hsl(222.2, 47.4%, 11.2%);
+  --color-muted: hsl(210, 40%, 96.1%);
+  --color-muted-foreground: hsl(215.4, 16.3%, 46.9%);
+  --color-accent: hsl(210, 40%, 96.1%);
+  --color-accent-foreground: hsl(222.2, 47.4%, 11.2%);
+  --color-border: hsl(214.3, 31.8%, 91.4%);
+  --color-input: hsl(214.3, 31.8%, 91.4%);
+  --color-ring: hsl(222.2, 84%, 4.9%);
+  --color-success: hsl(142, 76%, 36%);
+  --color-warning: hsl(38, 92%, 50%);
+  --color-destructive: hsl(0, 84%, 60%);
+
+  /* Typography */
+  --font-family: "Inter Tight", sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* Spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+
+  /* Border Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* Layout */
+  --sidebar-width: 280px;
+  --container-max-width: 1200px;
+}
+
+body {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+  color: var(--color-foreground);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* TYPOGRAPHY */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--color-foreground);
+}
+
+h1 {
+  font-size: var(--font-size-3xl);
+  margin-bottom: var(--spacing-6);
+}
+
+h2 {
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--spacing-5);
+}
+
+h3 {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--spacing-4);
+}
+
+p {
+  margin-bottom: var(--spacing-4);
+}
+
+/* LAYOUT STRUCTURE */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--color-card);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 200;
+}
+
+.sidebar-header {
+  padding: var(--spacing-6) var(--spacing-6) var(--spacing-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.logo {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: var(--spacing-4) 0;
+  overflow-y: auto;
+}
+
+.nav-section {
+  margin-bottom: var(--spacing-6);
+}
+
+.nav-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 var(--spacing-6);
+  margin-bottom: var(--spacing-2);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3) var(--spacing-6);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-muted-foreground);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+  background-color: var(--color-muted);
+  color: var(--color-foreground);
+}
+
+.nav-item.active {
+  background-color: var(--color-muted);
+  color: var(--color-primary);
+  border-left-color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.quick-actions {
+  padding: var(--spacing-4) var(--spacing-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.quick-action-btn {
+  width: 100%;
+  padding: var(--spacing-3) var(--spacing-4);
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  font-family: var(--font-family);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.quick-action-btn:hover {
+  opacity: 0.9;
+}
+
+.sidebar-footer {
+  padding: var(--spacing-4) var(--spacing-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3);
+  border-radius: var(--radius-md);
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.user-profile:hover {
+  background-color: var(--color-muted);
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-muted-foreground);
+  flex-shrink: 0;
+}
+
+.user-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-email {
+  font-size: var(--font-size-xs);
+  color: var(--color-muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: var(--spacing-2) var(--spacing-4);
+  background-color: transparent;
+  color: var(--color-destructive);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  font-family: var(--font-family);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: var(--spacing-3);
+}
+
+.logout-btn:hover {
+  background-color: hsl(0, 84%, 96%);
+  border-color: var(--color-destructive);
+}
+
+/* MAIN CONTENT AREA */
+.main-wrapper {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  background-color: var(--color-card);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--spacing-4) var(--spacing-6);
+  
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: var(--container-max-width);
+}
+
+.breadcrumb {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted-foreground);
+}
+
+.header-actions {
+  display: flex;
+  gap: var(--spacing-3);
+  align-items: center;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 20px;
+  color: var(--color-muted-foreground);
+}
+
+.icon-btn:hover {
+  background-color: var(--color-muted);
+}
+
+.icon-btn .material-icons {
+  font-size: 20px;
+}
+
+.main-content {
+  flex: 1;
+  padding: var(--spacing-8) var(--spacing-6);
+  max-width: var(--container-max-width);
+  width: 100%;
+}
+
+.page-header {
+  margin-bottom: var(--spacing-8);
+}
+
+.page-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-2);
+}
+
+.page-description {
+  font-size: var(--font-size-base);
+  color: var(--color-muted-foreground);
+  margin-bottom: 0;
+}
+
+/* Section */
+.section {
+  margin-bottom: var(--spacing-12);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-6);
+}
+
+.section-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: 0;
+}
+
+/* ========================================
+       CARD COMPONENT
+       ======================================== */
+.card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-6);
+  margin-bottom: var(--spacing-4);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-4);
+  padding-bottom: var(--spacing-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.card-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--spacing-1);
+}
+
+.card-body {
+  margin-bottom: var(--spacing-4);
+}
+
+/* ========================================
+       BADGE COMPONENT
+       ======================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-1) var(--spacing-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+
+.badge-success {
+  background-color: hsl(142, 76%, 90%);
+  color: var(--color-success);
+}
+
+.badge-warning {
+  background-color: hsl(38, 92%, 90%);
+  color: hsl(38, 92%, 30%);
+}
+
+.badge-default {
+  background-color: var(--color-muted);
+  color: var(--color-muted-foreground);
+}
+
+/* APPOINTMENT SPECIFIC */
+.appointment-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--spacing-6);
+  align-items: start;
+}
+
+.appointment-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-muted);
+  padding: var(--spacing-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  min-width: 80px;
+}
+
+.appointment-day {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+.appointment-month {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted-foreground);
+  text-transform: uppercase;
+  margin-top: var(--spacing-1);
+}
+
+.appointment-details h3 {
+  margin-bottom: var(--spacing-2);
+}
+
+.appointment-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.info-row {
+  display: flex;
+  gap: var(--spacing-2);
+  align-items: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-muted-foreground);
+}
+
+.info-label {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-foreground);
+}
+
+/* PRESCRIPTION SPECIFIC */
+.prescription-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-4);
+}
+
+.prescription-card .card-header {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.prescription-name {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-1);
+}
+
+.prescription-dosage {
+  font-size: var(--font-size-base);
+  color: var(--color-muted-foreground);
+  margin-bottom: var(--spacing-4);
+}
+
+.prescription-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-sm);
+}
+
+.detail-label {
+  color: var(--color-muted-foreground);
+}
+
+.detail-value {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-foreground);
+}
+
+/* MEDICAL HISTORY SPECIFIC */
+.history-timeline {
+  position: relative;
+  padding-left: 0;
+}
+
+.history-item {
+  position: relative;
+  margin-bottom: var(--spacing-6);
+  padding: var(--spacing-5);
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  border-left-width: 4px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease;
+}
+
+.history-item:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.history-item:nth-child(6n + 1) {
+  border-left-color: hsl(221, 83%, 53%);
+}
+
+.history-item:nth-child(6n + 2) {
+  border-left-color: hsl(142, 76%, 36%);
+}
+
+.history-item:nth-child(6n + 3) {
+  border-left-color: hsl(262, 83%, 58%);
+}
+
+.history-item:nth-child(6n + 4) {
+  border-left-color: hsl(340, 82%, 52%);
+}
+
+.history-item:nth-child(6n + 5) {
+  border-left-color: hsl(24, 95%, 53%);
+}
+
+.history-item:nth-child(6n + 6) {
+  border-left-color: hsl(173, 58%, 39%);
+}
+
+.history-date {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-muted-foreground);
+  margin-bottom: var(--spacing-2);
+}
+
+.history-content h3 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--spacing-2);
+}
+
+.history-description {
+  color: var(--color-muted-foreground);
+  margin-bottom: var(--spacing-3);
+}
+
+.history-doctor {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted-foreground);
+}
+
+/* Footer */
+.footer {
+  background-color: var(--color-muted);
+  padding: var(--spacing-8) var(--spacing-6);
+  margin-top: var(--spacing-12);
+}
+
+.footer-text {
+  text-align: center;
+  color: var(--color-muted-foreground);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+/* TABLET STYLES (max-width: 1140px) */
+@media (max-width: 1140px) {
+  :root {
+    --sidebar-width: 260px;
+  }
+
+  .page-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .section-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .appointment-card {
+    grid-template-columns: auto 1fr;
+    gap: var(--spacing-3);
+  }
+
+  .appointment-date {
+    min-width: 70px;
+    padding: var(--spacing-3);
+  }
+
+  .appointment-badge {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .prescription-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--spacing-3);
+  }
+
+  .card {
+    padding: var(--spacing-5);
+  }
+}
+
+/* MOBILE STYLES (max-width: 480px) */
+@media (max-width: 480px) {
+  :root {
+    --spacing-8: 1.5rem;
+    --spacing-12: 2rem;
+    --sidebar-width: 100%;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .main-wrapper {
+    margin-left: 0;
+  }
+
+  .header {
+    padding: var(--spacing-3) var(--spacing-3);
+  }
+
+  .logo {
+    font-size: var(--font-size-lg);
+  }
+
+  .main-content {
+    padding: var(--spacing-6) var(--spacing-3);
+  }
+
+  .page-header {
+    margin-bottom: var(--spacing-6);
+  }
+
+  .page-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .page-description {
+    font-size: var(--font-size-sm);
+  }
+
+  .section {
+    margin-bottom: var(--spacing-8);
+  }
+
+  .section-header {
+    margin-bottom: var(--spacing-4);
+  }
+
+  .section-title {
+    font-size: var(--font-size-lg);
+  }
+
+  .card {
+    padding: var(--spacing-4);
+    margin-bottom: var(--spacing-3);
+  }
+
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-2);
+  }
+
+  .appointment-card {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-3);
+  }
+
+  .appointment-date {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--spacing-3);
+  }
+
+  .appointment-day {
+    font-size: var(--font-size-xl);
+  }
+
+  .appointment-badge {
+    grid-column: 1;
+  }
+
+  .prescription-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prescription-name {
+    font-size: var(--font-size-lg);
+  }
+
+  .history-timeline {
+    padding-left: 0;
+  }
+
+  .history-item::before {
+    display: none;
+  }
+
+  .info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-1);
+  }
+
+  .detail-item {
+    flex-direction: column;
+    gap: var(--spacing-1);
+  }
+
+  .breadcrumb {
+    display: none;
+  }
+}
